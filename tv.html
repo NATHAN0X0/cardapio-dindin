@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Cardápio - TV</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body class="tv-page">
+  <div class="tv-bg" id="tvBg" aria-hidden="true"></div>
+  <div class="tv-lights" id="tvLights" aria-hidden="true"></div>
+
+  <header class="tv-header">
+    <div>
+      <div class="mini-brand">DIN DIN</div>
+      <h1>Sabores disponíveis</h1>
+    </div>
+    <div class="price">R$ 2,00</div>
+  </header>
+
+  <main>
+    <div id="connection" class="connection demo">Carregando cardápio...</div>
+    <section id="menu" class="menu-grid" aria-label="Cardápio"></section>
+  </main>
+
+  <footer class="tv-footer">
+    <span>R$ 2,00 cada</span>
+    <span id="updated">Aguardando atualização...</span>
+  </footer>
+
+  <script>
+    // Se o arquivo da TV não carregar, não deixa a tela presa em "Modo demonstração".
+    setTimeout(function () {
+      if (!window.__TV_APP_STARTED__) {
+        var connection = document.getElementById("connection");
+        if (connection) {
+          connection.className = "connection error";
+          connection.textContent = "Erro ao carregar o sistema da TV • verifique tv.js no GitHub";
+        }
+      }
+    }, 2500);
+  </script>
+  <script>
+    // Cria o fundo animado. Para mudar a quantidade, altere os números dos "for".
+    (function () {
+      var colors = ["#ff3b3b", "#ffd23f", "#3ddc84", "#38b6ff", "#ff5fd2"];
+      var bg = document.getElementById("tvBg");
+      var lights = document.getElementById("tvLights");
+      var i, el, size;
+      function add(parent, tag, cls) {
+        var node = document.createElement(tag);
+        node.className = cls;
+        parent.appendChild(node);
+        return node;
+      }
+      for (i = 0; i < 24; i++) {
+        el = add(lights, "i", "");
+        el.style.background = colors[i % 5];
+        el.style.boxShadow = "0 0 12px 4px " + colors[i % 5];
+        el.style.animationDelay = "-" + (i % 3) * 0.4 + "s";
+      }
+      for (i = 0; i < 35; i++) {
+        el = add(bg, "span", "star");
+        size = 2 + Math.random() * 4;
+        el.style.width = el.style.height = size + "px";
+        el.style.left = Math.random() * 100 + "%";
+        el.style.top = Math.random() * 100 + "%";
+        el.style.animationDelay = "-" + Math.random() * 3 + "s";
+      }
+      for (i = 0; i < 12; i++) {
+        el = add(bg, "span", "bubble");
+        size = 30 + Math.random() * 70;
+        el.style.width = el.style.height = size + "px";
+        el.style.left = Math.random() * 95 + "%";
+        el.style.background = colors[i % 5];
+        el.style.animationDuration = 14 + Math.random() * 14 + "s";
+        el.style.animationDelay = "-" + Math.random() * 28 + "s";
+      }
+    })();
+  </script>
+  <script src="tv.js?v=3"></script>
+</body>
+</html>
