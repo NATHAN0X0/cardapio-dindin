@@ -5,7 +5,7 @@
 (function () {
   // Ajustes
   var TAMANHO = 0.75;      // largura do trenó em relação à tela
-  var DURACAO = 9;         // segundos para atravessar a tela
+  var DURACAO = 7;         // segundos para atravessar a tela
   var PAUSA_MIN = 3;       // espera mínima entre passagens (segundos)
   var PAUSA_MAX = 8;       // espera máxima entre passagens (segundos)
   var FLOCOS = 35;         // quantidade de neve
